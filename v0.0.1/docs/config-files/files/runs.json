@@ -1,0 +1,16 @@
+{
+  "//": "lab.experiments.create_runs(\"demo\", from_file=\"runs.json\"). With baselines: one saved run per Baseline x dataset, each as configured in the experiment; then lab.experiments.start_runs(\"demo\"). / 按 Baseline × 数据集保存运行。",
+  "datasets": [
+    "GSM8K"
+  ],
+  "baselines": [
+    "EoT"
+  ],
+  "split": "test",
+  "limit": 20,
+  "sampling": "random",
+  "seed": 7,
+  "trials": 1,
+  "concurrency": 2,
+  "timeout_seconds": 900
+}

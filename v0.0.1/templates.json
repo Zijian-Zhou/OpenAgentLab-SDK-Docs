@@ -1,0 +1,158 @@
+{
+  "templates": [
+    {
+      "file": "llm.json",
+      "title": {
+        "en": "LLM entry",
+        "zh": "LLM 条目"
+      },
+      "call": "lab.llms.create(from_file=\"llm.json\")",
+      "guide": "guides/llms-embeddings.md",
+      "scope": "llms:write",
+      "text": {
+        "en": "Fields of an LLM entry. `api_key` is filled from `DEEPSEEK_API_KEY`; `thinking`: `true`, `false` or `null` (the model's default). `lab.llms.update(\"my-llm\", from_file=\"llm.json\")` changes only the fields in the file.",
+        "zh": "LLM 条目的字段。`api_key` 取自环境变量 `DEEPSEEK_API_KEY`；`thinking` 为 `true`、`false` 或 `null`（模型默认）。`lab.llms.update(\"my-llm\", from_file=\"llm.json\")` 只修改文件中的字段。"
+      }
+    },
+    {
+      "file": "embedding.json",
+      "title": {
+        "en": "Embedding entry",
+        "zh": "Embedding 条目"
+      },
+      "call": "lab.embeddings.create(from_file=\"embedding.json\")",
+      "guide": "guides/llms-embeddings.md",
+      "scope": "llms:write",
+      "text": {
+        "en": "Fields of an Embedding entry; `params` may also be the path of another `.json` file.",
+        "zh": "Embedding 条目的字段；`params` 也可以写成另一个 `.json` 文件的路径。"
+      }
+    },
+    {
+      "file": "mcp-server.json",
+      "title": {
+        "en": "MCP server",
+        "zh": "MCP 服务器"
+      },
+      "call": "lab.mcp.create(from_file=\"mcp-server.json\")",
+      "guide": "guides/mcp.md",
+      "scope": "mcp:write",
+      "text": {
+        "en": "A remote MCP server (streamable HTTP). Header values can hold credentials: take them from the environment; the platform returns only the header names.",
+        "zh": "远程 MCP 服务器（streamable HTTP）。请求头的值可能包含凭据，请从环境变量读取；平台只返回请求头名称。"
+      }
+    },
+    {
+      "file": "judger.json",
+      "title": {
+        "en": "LLM Judger",
+        "zh": "LLM Judger"
+      },
+      "call": "lab.judgers.create(from_file=\"judger.json\")",
+      "guide": "guides/judgers.md",
+      "scope": "judgers:write",
+      "text": {
+        "en": "`llm` names an LLM entry (name or id). An empty `prompt_template` uses the built-in prompt; a custom one uses `{task}`, `{reference}`, `{answer}`, `{rubric}`.",
+        "zh": "`llm` 为 LLM 条目（名称或 id）。`prompt_template` 为空时使用内置提示词；自定义时可使用 `{task}`、`{reference}`、`{answer}`、`{rubric}`。"
+      }
+    },
+    {
+      "file": "agent.json",
+      "title": {
+        "en": "Agent",
+        "zh": "Agent"
+      },
+      "call": "lab.agents.check(from_file=\"agent.json\")",
+      "guide": "guides/agents.md",
+      "scope": "agents:write",
+      "text": {
+        "en": "A new Agent, checked as the **新建 Agent** wizard checks it: try it with `check` (a dry run), then `create`. `config` points to `agent-config.json` beside it (relative paths in a file are relative to that file); `web_password` comes from `AGENT_WEB_PASSWORD`.",
+        "zh": "新建 Agent，按「新建 Agent」向导的规则检查：先用 `check` 试运行，再用 `create` 创建。`config` 指向同目录的 `agent-config.json`（文件中的相对路径相对于该文件）；`web_password` 取自环境变量 `AGENT_WEB_PASSWORD`。"
+      }
+    },
+    {
+      "file": "agent-config.json",
+      "title": {
+        "en": "Agent configuration (part)",
+        "zh": "Agent 配置（部分）"
+      },
+      "call": "lab.agents.create(..., config=\"agent-config.json\")",
+      "guide": "guides/agents.md",
+      "scope": "agents:write",
+      "text": {
+        "en": "The part merged into a new Agent's configuration. To change a running Agent, save its whole configuration with `lab.agents.config(\"Solver\", path=\"solver.json\")`, edit it and send it back with `lab.agents.configure(\"Solver\", \"solver.json\")`.",
+        "zh": "合并进新 Agent 配置的部分。修改运行中的 Agent 时，用 `lab.agents.config(\"Solver\", path=\"solver.json\")` 保存其完整配置，修改后用 `lab.agents.configure(\"Solver\", \"solver.json\")` 写回。"
+      }
+    },
+    {
+      "file": "topology.json",
+      "title": {
+        "en": "Topology",
+        "zh": "拓扑"
+      },
+      "call": "lab.topologies.create(from_file=\"topology.json\")",
+      "guide": "guides/topologies.md",
+      "scope": "topologies:write",
+      "text": {
+        "en": "`topology` is one of `star`, `tree`, `chain`, `layered`, `dag`, `decentralized`, `fully_connected`, `ring`, `blackboard`, `custom_graph`, `dynamic`, `hybrid`; `star` and `tree` need a `coordinator`. Links are added afterwards with `lab.topologies.link`.",
+        "zh": "`topology` 可取 `star`、`tree`、`chain`、`layered`、`dag`、`decentralized`、`fully_connected`、`ring`、`blackboard`、`custom_graph`、`dynamic`、`hybrid`；`star` 与 `tree` 需要 `coordinator`。连接之后用 `lab.topologies.link` 添加。"
+      }
+    },
+    {
+      "file": "task.json",
+      "title": {
+        "en": "Task",
+        "zh": "任务"
+      },
+      "call": "lab.tasks.submit(from_file=\"task.json\")",
+      "guide": "guides/tasks.md",
+      "scope": "tasks:write",
+      "text": {
+        "en": "Without `mas` the task goes to the Agent alone; with `mas` it is collaborative. `strategy`: `majority_vote`, `aggregation`, `judge`, `debate` or `custom:<controller>`.",
+        "zh": "不给 `mas` 时为单 Agent 任务；给出 `mas` 时为协同任务。`strategy` 可取 `majority_vote`、`aggregation`、`judge`、`debate` 或 `custom:<controller>`。"
+      }
+    },
+    {
+      "file": "experiment.json",
+      "title": {
+        "en": "Experiment",
+        "zh": "实验"
+      },
+      "call": "lab.experiments.create(\"experiment.json\")",
+      "guide": "guides/experiments.md",
+      "scope": "experiments:write",
+      "text": {
+        "en": "A new experiment; `datasets` and `baselines` by name or id.",
+        "zh": "新建实验；`datasets` 与 `baselines` 可用名称或 id。"
+      }
+    },
+    {
+      "file": "baseline-config.json",
+      "title": {
+        "en": "Baseline configuration",
+        "zh": "Baseline 配置"
+      },
+      "call": "lab.experiments.configure_baseline(\"demo\", \"EoT\", values=\"baseline-config.json\")",
+      "guide": "guides/experiments.md",
+      "scope": "experiments:write",
+      "text": {
+        "en": "A Baseline's configuration in an experiment, as the page's **配置** dialog. Its fields depend on the Baseline: `lab.experiments.baseline_config(\"demo\", \"EoT\")` lists them with their defaults.",
+        "zh": "Baseline 在实验中的配置，与页面「配置」对话框相同。字段取决于 Baseline，可用 `lab.experiments.baseline_config(\"demo\", \"EoT\")` 查看字段及默认值。"
+      }
+    },
+    {
+      "file": "runs.json",
+      "title": {
+        "en": "Saved runs",
+        "zh": "保存运行"
+      },
+      "call": "lab.experiments.create_runs(\"demo\", from_file=\"runs.json\")",
+      "guide": "guides/experiments.md",
+      "scope": "experiments:write",
+      "text": {
+        "en": "With `baselines`: one saved run per Baseline × dataset, each as configured in the experiment. Start them with `lab.experiments.start_runs(\"demo\")`.",
+        "zh": "给出 `baselines` 时，按 Baseline × 数据集各保存一个运行，使用实验中的配置。之后用 `lab.experiments.start_runs(\"demo\")` 启动。"
+      }
+    }
+  ]
+}

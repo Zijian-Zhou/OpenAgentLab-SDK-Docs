@@ -37,4 +37,12 @@ lab.topologies.delete(team["id"])                             # 移入回收站�
 
 拓扑用于协同任务（`tasks.submit(..., mas=...)`）与 Baseline 配置（`mas`）。
 
+## 从文件读取
+
+字段可以来自 JSON 文件，Key 取自环境变量（`"${NAME}"`）。模板：[`topology.json`](../config-files/templates.md#topology)。规则见[配置文件](../config-files/index.md)。
+
+```python
+lab.topologies.create(from_file="topology.json")
+```
+
 示例脚本：[`06_topologies.py`](../examples/06-topologies.md)。参考：[资源](../reference/resources.md#topologies)。

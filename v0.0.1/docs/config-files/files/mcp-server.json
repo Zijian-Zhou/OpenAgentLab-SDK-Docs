@@ -1,0 +1,9 @@
+{
+  "//": "lab.mcp.create(from_file=\"mcp-server.json\"). Only the header names are returned; their values stay on the platform. / 平台只返回请求头名称。",
+  "name": "my-mcp",
+  "url": "https://mcp.example.com/mcp",
+  "headers": {
+    "Authorization": "Bearer ${MCP_TOKEN}"
+  },
+  "description": "Example remote MCP server (streamable HTTP) / 示例远程 MCP 服务器（streamable HTTP）"
+}

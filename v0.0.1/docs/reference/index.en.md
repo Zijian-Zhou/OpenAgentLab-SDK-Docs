@@ -12,6 +12,7 @@ returns them; the tables name the fields the SDK itself relies on.
 | `lab.plugins`, `agentlab.plugins` | Plugin mounting and the plugin description classes. [agentlab.plugins](plugins.md) |
 | `lab.experiments`, `lab.runs` | Experiments and runs (`agentlab.experiments`). [Experiments & Runs](experiments.md) |
 | `agentlab.analysis` | Local statistics on result rows and samples. [agentlab.analysis](analysis.md) |
+| `agentlab.configfile` | Configuration from JSON files (comments, `${NAME}` from the environment). [Configuration files](../config-files/index.md) |
 | `agentlab.replay` | `Replay` and the offline replay page. [agentlab.replay](replay.md) |
 | `agentlab.AgentLabError` and subclasses | Exceptions. [Errors](../errors.md) |
 | `agentlab.__version__` | `"0.0.1"` |

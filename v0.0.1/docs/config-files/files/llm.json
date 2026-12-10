@@ -1,0 +1,17 @@
+{
+  "//": "lab.llms.create(from_file=\"llm.json\") / lab.llms.update(\"my-llm\", from_file=\"llm.json\"). The key comes from an environment variable and is never returned. / Key 取自环境变量，平台不会返回。",
+  "name": "my-llm",
+  "provider": "deepseek",
+  "model_name": "deepseek-chat",
+  "package": "openai",
+  "url": "https://api.deepseek.com/v1",
+  "api_key": "${DEEPSEEK_API_KEY}",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "thinking": null,
+  "cached_price": 0.2,
+  "missed_price": 2,
+  "output_price": 3,
+  "currency": "CNY",
+  "description": "Example LLM entry / 示例 LLM 条目"
+}

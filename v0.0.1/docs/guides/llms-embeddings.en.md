@@ -37,4 +37,13 @@ The platform validates the fields as its own entry form does; invalid input rais
 field messages in `details`. Implementations of new providers are mounted as plugins, see
 [Plugins](plugins.md) (`plugins.LLM`, `plugins.Embedding`).
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`llm.json`](../config-files/templates.md#llm), [`embedding.json`](../config-files/templates.md#embedding). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.llms.create(from_file="llm.json", temperature=0.1)   # the keywords win over the file
+lab.embeddings.create(from_file="embedding.json")
+```
+
 Example script: [`01_llms_embeddings.py`](../examples/01-llms-embeddings.md). Reference: [Resources](../reference/resources.md#llms-and-embeddings).

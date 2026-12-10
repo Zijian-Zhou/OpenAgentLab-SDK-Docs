@@ -1,0 +1,6 @@
+{
+  "//": "Merged into the Agent's configuration by agents.create(config=...). A whole saved configuration (agents.config(name, path=...)) is what agents.configure(name, path) takes instead. / 这是合并进 Agent 配置的部分；agents.configure 需要完整配置，可用 agents.config(name, path=...) 保存后修改。",
+  "agent": {
+    "description": "A careful math solver / 细致的数学解题 Agent"
+  }
+}

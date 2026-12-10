@@ -73,6 +73,8 @@ plugins:
             Authentication & scopes: 认证与权限
             Secure transport: 安全传输
             Guides: 使用指南
+            Configuration files: 配置文件
+            Templates: 配置模板
             LLM & Embedding: LLM 与 Embedding
             MCP servers: MCP 服务器
             Judgers: LLM Judger
@@ -140,6 +142,9 @@ nav:
       - Authentication & scopes: authentication.md
       - Secure transport: security.md
   - Guides:
+      - Configuration files:
+          - Overview: config-files/index.md
+          - Templates: config-files/templates.md
       - LLM & Embedding: guides/llms-embeddings.md
       - MCP servers: guides/mcp.md
       - Judgers: guides/judgers.md

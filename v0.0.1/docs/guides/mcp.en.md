@@ -22,4 +22,12 @@ lab.mcp.update(server["id"], description="web search tools")
 lab.mcp.delete("search")
 ```
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`mcp-server.json`](../config-files/templates.md#mcp-server). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.mcp.create(from_file="mcp-server.json")
+```
+
 Example script: [`02_mcp_judgers.py`](../examples/02-mcp-judgers.md). Reference: [Resources](../reference/resources.md#mcp-servers-and-judgers).

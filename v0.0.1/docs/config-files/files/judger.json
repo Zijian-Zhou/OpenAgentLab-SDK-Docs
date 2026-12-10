@@ -1,0 +1,7 @@
+{
+  "//": "lab.judgers.create(from_file=\"judger.json\"). llm: an LLM entry by name or id; an empty prompt_template uses the built-in prompt. / prompt_template 为空时使用内置提示词。",
+  "name": "my-judger",
+  "llm": "my-llm",
+  "prompt_template": "",
+  "description": "Example LLM Judger / 示例 LLM Judger"
+}

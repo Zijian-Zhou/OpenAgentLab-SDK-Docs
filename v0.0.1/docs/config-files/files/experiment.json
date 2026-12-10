@@ -1,0 +1,12 @@
+{
+  "//": "lab.experiments.create(\"experiment.json\"). datasets / baselines by name or id. / 数据集与 Baseline 可用名称或 id。",
+  "name": "demo",
+  "description": "Example experiment / 示例实验",
+  "mas": "team",
+  "datasets": [
+    "GSM8K"
+  ],
+  "baselines": [
+    "EoT"
+  ]
+}

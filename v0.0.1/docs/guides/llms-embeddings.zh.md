@@ -35,4 +35,13 @@ emb = lab.embeddings.create(name="my-embedding", provider="openai", model_name="
 平台按其条目表单的规则校验字段；输入不合法时抛出 `ValidationError`，`details` 中给出各字段的错误信息。
 新的模型提供方实现以插件形式挂载，参见[插件](plugins.md)（`plugins.LLM`、`plugins.Embedding`）。
 
+## 从文件读取
+
+字段可以来自 JSON 文件，Key 取自环境变量（`"${NAME}"`）。模板：[`llm.json`](../config-files/templates.md#llm)、[`embedding.json`](../config-files/templates.md#embedding)。规则见[配置文件](../config-files/index.md)。
+
+```python
+lab.llms.create(from_file="llm.json", temperature=0.1)   # 关键字参数优先于文件
+lab.embeddings.create(from_file="embedding.json")
+```
+
 示例脚本：[`01_llms_embeddings.py`](../examples/01-llms-embeddings.md)。参考：[资源](../reference/resources.md#llms-and-embeddings)。

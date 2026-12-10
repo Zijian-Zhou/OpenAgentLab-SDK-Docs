@@ -16,8 +16,8 @@ Module `agentlab.resources`. Each resource object is created by `Client` and rea
 
 | Method | Description | Returns |
 |---|---|---|
-| `create(**fields)` | `POST <path>` with the fields as JSON. | `dict` (the new record) |
-| `update(key, **fields)` | `PATCH <path>/<key>`: only the fields given change. | `dict` |
+| `create(from_file=None, **fields)` | `POST <path>` with the fields as JSON. `from_file`: a [JSON file](../config-files/index.md) (or dict) with the fields; the keywords win. | `dict` (the new record) |
+| `update(key, from_file=None, **fields)` | `PATCH <path>/<key>`: only the fields given (in the file and as keywords) change. | `dict` |
 | `delete(key)` | `DELETE <path>/<key>`. | `None` |
 
 ## LLMs and Embeddings {#llms-and-embeddings}
@@ -51,10 +51,10 @@ Key: id or name. Methods: `list`, `get`, `create`, `update`, `delete`.
 |---|---|---|---|
 | `list(page_size=200, retired=False, **filters)` | Agents; `retired=True` includes retired ones. | `list[dict]` | `agents:read` |
 | `get(key)` | One Agent. | `dict` | `agents:read` |
-| `create(name, host, llm, base_agent, *, dry_run=False, **options)` | Create an Agent container on Host Node `host`, checked as the **新建 Agent** wizard checks it. `options`: `port`, `image`, `llm_api_key`, `base_agent_params` (dict), `template`, `config` (dict, merged into the configuration), `memory` (`{plugin, params, embedding}`), `mcp_servers` (list of names), `web_enabled`, `web_password`. | `{"agent", "command"}`; with `dry_run=True` the checked, masked configuration only | `agents:write` |
-| `check(name, host, llm, base_agent, **options)` | `create(..., dry_run=True, ...)`: checks only. | `dict` | `agents:write` |
-| `config(key)` | The active configuration (secrets masked) and its version. | `dict` | `agents:read` |
-| `configure(key, config, notes="")` | A new configuration version; masked secrets keep their values. Rebuilds the container. | `dict` | `agents:write` |
+| `create(name=None, host=None, llm=None, base_agent=None, *, from_file=None, dry_run=False, **options)` | Create an Agent container on Host Node `host`, checked as the **新建 Agent** wizard checks it. `options`: `port`, `image`, `llm_api_key`, `base_agent_params` (dict), `template`, `config` (dict, merged into the configuration), `memory` (`{plugin, params, embedding}`), `mcp_servers` (list of names), `web_enabled`, `web_password`. `from_file`: a [JSON file](../config-files/index.md) with these fields (`name`, `host`, `llm`, `base_agent` included; the arguments win); `config`, `base_agent_params` and `memory` may be `.json` paths too. **Raises** `AgentLabError` when one of the four is given nowhere. | `{"agent", "command"}`; with `dry_run=True` the checked, masked configuration only | `agents:write` |
+| `check(name=None, host=None, llm=None, base_agent=None, *, from_file=None, **options)` | `create(..., dry_run=True, ...)`: checks only. | `dict` | `agents:write` |
+| `config(key, path=None)` | The active configuration (secrets masked) and its version. `path`: also write the configuration itself (`"config"`) to that JSON file, for `configure(key, path)`. | `dict` | `agents:read` |
+| `configure(key, config, notes="")` | A new configuration version; masked secrets keep their values. Rebuilds the container. `config`: a dict or a JSON file. | `dict` | `agents:write` |
 | `start(key)` / `stop(key)` / `restart(key)` | Lifecycle actions. | command `dict` | `agents:write` |
 | `rebuild(key, image=None)` | Rebuild the container, optionally with another image. | command `dict` | `agents:write` |
 | `unpause(key)` | Resume an Agent made paused by a reproduce import. | command `dict` | `agents:write` |
@@ -101,8 +101,8 @@ Key: id or name. Methods: `list`, `get`, `create`, `update`, `delete`.
 | Method | Description | Returns | Scope |
 |---|---|---|---|
 | `list(page_size=200, **filters)` / `get(key)` | Topologies / one topology. | `list[dict]` / `dict` | `topologies:read` |
-| `create(name, topology="decentralized", *, agents=(), coordinator=None, description="")` | A new topology of type `topology` (`star`, `tree`, `chain`, `layered`, `dag`, `decentralized`, `fully_connected`, `ring`, `blackboard`, `custom_graph`, `dynamic`, `hybrid`). | `dict` | `topologies:write` |
-| `update(key, **fields)` | `name`, `description`, `topology`, `status`, `coordinator`, `agents` (the members become exactly these). | `dict` | `topologies:write` |
+| `create(name=None, topology=None, *, agents=None, coordinator=None, description=None, from_file=None)` | A new topology of type `topology` (default `decentralized`; `star`, `tree`, `chain`, `layered`, `dag`, `decentralized`, `fully_connected`, `ring`, `blackboard`, `custom_graph`, `dynamic`, `hybrid`). `from_file`: a JSON file with these fields; the arguments win. | `dict` | `topologies:write` |
+| `update(key, from_file=None, **fields)` | `name`, `description`, `topology`, `status`, `coordinator`, `agents` (the members become exactly these); from a JSON file and / or keywords. | `dict` | `topologies:write` |
 | `link(key, sources, targets, *, relation="peer", bidirectional=False, enabled=True)` | Links from every source to every target the topology type allows; `sources` / `targets`: a name or a list. | `{"created", "skipped", "rejected"}` | `topologies:write` |
 | `set_link(key, link, enabled)` | Enable or disable link `link` (its id). | `dict` | `topologies:write` |
 | `unlink(key, link)` | Delete link `link`. | `None` | `topologies:write` |
@@ -116,7 +116,7 @@ Key: id or name. Methods: `list`, `get`, `create`, `update`, `delete`.
 |---|---|---|---|
 | `list(page_size=200, roots=False, agent=None, status=None)` | Tasks; `roots=True` root tasks only; filter by Agent name and status. | `list[dict]` | `tasks:read` |
 | `get(task_id)` | One task record. | `dict` | `tasks:read` |
-| `submit(agent, task, *, mas=None, strategy=None, params=None, controller_params=None)` | Send `task` (text) to Agent `agent`: single mode, or collaborative through MAS `mas` (with `strategy`, `params`, `controller_params`). The record appears once the Agent reports it. | `{"task_id", ...}` | `tasks:write` |
+| `submit(agent=None, task=None, *, mas=None, strategy=None, params=None, controller_params=None, from_file=None)` | Send `task` (text) to Agent `agent`: single mode, or collaborative through MAS `mas` (with `strategy`, `params`, `controller_params`). The record appears once the Agent reports it. `from_file`: a JSON file with these fields (the arguments win); `params` / `controller_params` may be `.json` paths. | `{"task_id", ...}` | `tasks:write` |
 | `wait(task_id, timeout=900, interval=5)` | Poll until the task has ended (status not `running`, `pending`, `submitted`, `working`); `NotFound` while not yet reported is tolerated. **Raises** `AgentLabError` after `timeout`. | `dict` | `tasks:read` |
 | `replay(task_id)` | The task page's replay data. **Raises** `AgentLabError` with `status` 502, `code` `"replay_unavailable"` when the Agent cannot provide it. | [`Replay`](replay.md) | `tasks:read` |
 | `export(task_id, path=None)` | The task's tree (from its root) as a `.zip`, written to `path` (default `task-<first 8 chars>.zip`). | `str` (the path) | `experiments:export` |

@@ -79,4 +79,14 @@ lab.agents.delete("Solver")                                   # 删除记录、�
 - 存在关联任务时，`delete` 会被拒绝。
 - `unpause` 用于恢复复现导入时以暂停状态创建的 Agent，参见[导出与导入](export-import.md)。
 
+## 从文件读取
+
+字段可以来自 JSON 文件，Key 取自环境变量（`"${NAME}"`）。模板：[`agent.json`](../config-files/templates.md#agent)、[`agent-config.json`](../config-files/templates.md#agent-config)。规则见[配置文件](../config-files/index.md)。
+
+```python
+lab.agents.check(from_file="agent.json")                       # config 指向同目录的 "agent-config.json"
+lab.agents.config("Solver", path="solver.json")                # 保存、修改，然后：
+lab.agents.configure("Solver", "solver.json")
+```
+
 示例脚本：[`03_agents.py`](../examples/03-agents.md)。参考：[资源](../reference/resources.md#agents)。

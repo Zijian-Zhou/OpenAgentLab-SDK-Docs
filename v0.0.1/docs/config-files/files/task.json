@@ -1,0 +1,13 @@
+{
+  "//": "lab.tasks.submit(from_file=\"task.json\"). Without mas the task goes to the Agent alone; with mas it is collaborative (strategy: majority_vote, aggregation, judge, debate, or custom:<controller>). / 不给 mas 时为单 Agent 任务。",
+  "agent": "Hub",
+  "task": "What is 17 * 23? Answer with the number only.",
+  "mas": "team",
+  "strategy": "majority_vote",
+  "params": {
+    "max_depth": 2,
+    "max_subtasks": 4,
+    "max_parallel": 4,
+    "timeout_seconds": 600
+  }
+}

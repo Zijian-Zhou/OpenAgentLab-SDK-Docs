@@ -14,8 +14,8 @@ every change with `Conflict`.
 |---|---|---|---|
 | `list(page_size=200, **filters)` | Every experiment. | `list[dict]` | `experiments:read` |
 | `get(key)` | One experiment. | `dict` | `experiments:read` |
-| `create(name, **fields)` | Fields: `description`, `mas`, `max_parallel_tasks`, `datasets`, `baselines` (names or ids). | `dict` | `experiments:write` |
-| `update(key, **fields)` | Only the fields given change. | `dict` | `experiments:write` |
+| `create(name=None, from_file=None, **fields)` | Fields: `description`, `mas`, `max_parallel_tasks`, `datasets`, `baselines` (names or ids). `from_file`: a [JSON file](../config-files/index.md) with the fields, `name` included (`create("experiment.json")` too); the arguments win. | `dict` | `experiments:write` |
+| `update(key, from_file=None, **fields)` | Only the fields given (in the file and as keywords) change. | `dict` | `experiments:write` |
 | `delete(key)` | Delete the experiment. | `None` | `experiments:write` |
 
 ### What the experiment compares
@@ -26,15 +26,15 @@ every change with `Conflict`.
 | `add_baselines(key, *baselines)` / `remove_baselines(key, *baselines)` | Add / remove Baselines. | `dict` | `experiments:write` |
 | `bind_scoring(key, dataset, methods=())` | Scoring methods of one dataset; the first is the main one; none: back to the default. | `dict` | `experiments:write` |
 | `baseline_config(key, baseline)` | A Baseline's configuration in this experiment. | `{"configured", "values", "defaults", "summary", ...}` | `experiments:read` |
-| `configure_baseline(key, baseline, replace=False, **values)` | Configure a Baseline as the page's **配置** dialog does (`mas`, `entry_agent`, `host`, `llm` by name or id, `params`, `controller_params`, `prompts`, `memory_scope`, …). `replace=True`: the whole configuration (PUT); else only the values given (PATCH over the saved configuration or the defaults). | `dict` | `experiments:write` |
-| `check(key, decision=None, values=None)` | **检查配置** (check configuration). Without `decision`: the state (`missing`, `differences`, `run_block`, …; GET). `decision="force"` keeps the differences; `decision="unify"` with `values={param: value}` sets them in every configuration (POST). | `dict` | `experiments:read` (GET) / `experiments:write` (POST) |
+| `configure_baseline(key, baseline, replace=False, values=None, **fields)` | Configure a Baseline as the page's **配置** dialog does (`mas`, `entry_agent`, `host`, `llm` by name or id, `params`, `controller_params`, `prompts`, `memory_scope`, …). `values`: a dict or a JSON file of them; keyword values win. `replace=True`: the whole configuration (PUT); else only the values given (PATCH over the saved configuration or the defaults). | `dict` | `experiments:write` |
+| `check(key, decision=None, values=None)` | **检查配置** (check configuration). Without `decision`: the state (`missing`, `differences`, `run_block`, …; GET). `decision="force"` keeps the differences; `decision="unify"` with `values={param: value}` sets them in every configuration (POST); `values` may be a JSON file. | `dict` | `experiments:read` (GET) / `experiments:write` (POST) |
 
 ### Runs
 
 | Method | Description | Returns | Scope |
 |---|---|---|---|
 | `runs(key)` | Every run of the experiment. | `list[dict]` | `experiments:read` |
-| `create_runs(key, *, datasets, baselines=None, **settings)` | Saved runs. With `baselines`: one per Baseline × dataset, as configured in this experiment (job Baselines become saved jobs). Without: the **新建运行** form's fields (`entry_agent`, `mode`, `mas`, `strategy`, `params`, `trials`, `seed`, `limit`, `split`, `sampling`, `concurrency`, `timeout_seconds`, `judger`, `prompt_template`, …). `Conflict` (code `check_config`) while the configuration check has not passed. | `{"runs", "jobs", "messages"}` | `experiments:write` |
+| `create_runs(key, *, datasets=None, baselines=None, from_file=None, **settings)` | Saved runs. With `baselines`: one per Baseline × dataset, as configured in this experiment (job Baselines become saved jobs). Without: the **新建运行** form's fields (`entry_agent`, `mode`, `mas`, `strategy`, `params`, `trials`, `seed`, `limit`, `split`, `sampling`, `concurrency`, `timeout_seconds`, `judger`, `prompt_template`, …). `from_file`: a JSON file with these settings (`datasets` / `baselines` included); the arguments win. `Conflict` (code `check_config`) while the configuration check has not passed. | `{"runs", "jobs", "messages"}` | `experiments:write` |
 | `start_runs(key)` | Start every saved run (and job). | `dict` | `experiments:write` |
 
 ### The experiment as a whole
@@ -43,8 +43,8 @@ every change with `Conflict`.
 |---|---|---|---|
 | `archive(key)` / `unarchive(key)` | Archive / unarchive. | `dict` | `experiments:write` |
 | `reuse(key, name=None)` | **复用**: a new experiment with this one's configuration. | `dict` | `experiments:write` |
-| `export_config(key)` | **导出配置**: the configuration JSON (no results). | `dict` | `experiments:read` |
-| `import_config(config, name=None)` | A new experiment from a configuration JSON. | `dict` | `experiments:write` |
+| `export_config(key, path=None)` | **导出配置**: the configuration JSON (no results); `path`: also written to that file. | `dict` | `experiments:read` |
+| `import_config(config, name=None)` | A new experiment from a configuration JSON (a dict or a file, e.g. from `export_config(key, path)`). | `dict` | `experiments:write` |
 | `export(key, path=None, replays=True)` | **导出实验**: the whole experiment as one `.zip`, written to `path` (default `experiment-<key>.zip`). `replays=False`: task replays are not fetched from the Agents. | `str` (the path) | `experiments:export` |
 | `import_package(file, mode="replay", name=None, mount=False, host=None)` | **导入实验包** (path or `(filename, bytes)`). `mode="replay"`: read-only, Agents as records, `mount=True` also mounts its plugins. `mode="reproduce"`: plugins, topologies and Agents made here (containers on Host Node `host`, paused). | experiment `dict` with `"notes"` | `experiments:write` |
 

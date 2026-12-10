@@ -15,6 +15,9 @@
   `files()`、`register()`、`unregister()`；`lab.plugins.list / mount / unmount`。
 - 实验与运行：数据集、Baseline、评分绑定、Baseline 配置、配置检查、保存运行、运行控制、归档、复用、配置导出 / 导入、
   以结果行或 DataFrame 获取结果、保存的分析、实验包（导出；以回放或复现模式导入）。
+- 配置文件（`agentlab.configfile`）：从 JSON 文件读取配置——新建 / 修改以及 `tasks.submit`、`experiments.create_runs`
+  支持 `from_file=`，dict 类选项（Agent 的 `config`、`params`、`values` 等）可写成 JSON 路径；支持 `"//"` 注释与用环境变量
+  填入 `${NAME}`；`agents.config(..., path=)` 与 `experiments.export_config(..., path=)` 可保存到文件。模板见文档的「配置模板」页面。
 - `agentlab.analysis`：`correct_of`、`correct_count`、`accuracy`、`wilson`、`paired`、`pivot`、`group_by`。
 - 异常：`AgentLabError`、`ValidationError`、`AuthenticationError`、`PermissionDenied`、`NotFound`、`Conflict`、
   `IncompatiblePlatform`。

@@ -21,4 +21,12 @@ lab.mcp.update(server["id"], description="web search tools")
 lab.mcp.delete("search")
 ```
 
+## 从文件读取
+
+字段可以来自 JSON 文件，Key 取自环境变量（`"${NAME}"`）。模板：[`mcp-server.json`](../config-files/templates.md#mcp-server)。规则见[配置文件](../config-files/index.md)。
+
+```python
+lab.mcp.create(from_file="mcp-server.json")
+```
+
 示例脚本：[`02_mcp_judgers.py`](../examples/02-mcp-judgers.md)。参考：[资源](../reference/resources.md#mcp-servers-and-judgers)。

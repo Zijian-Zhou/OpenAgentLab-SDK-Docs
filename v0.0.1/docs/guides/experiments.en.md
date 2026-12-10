@@ -99,4 +99,14 @@ lab.experiments.delete("demo-3")
 
 Results and analysis: [Results & analysis](results.md). Packages with results: [Export & import](export-import.md).
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`experiment.json`](../config-files/templates.md#experiment), [`baseline-config.json`](../config-files/templates.md#baseline-config), [`runs.json`](../config-files/templates.md#runs). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.experiments.create("experiment.json")
+lab.experiments.configure_baseline("demo", "EoT", values="baseline-config.json")
+lab.experiments.create_runs("demo", from_file="runs.json")
+```
+
 Example script: [`09_experiments.py`](../examples/09-experiments.md). Reference: [Experiments & Runs](../reference/experiments.md).

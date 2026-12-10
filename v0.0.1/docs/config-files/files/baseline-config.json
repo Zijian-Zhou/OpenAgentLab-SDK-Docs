@@ -1,0 +1,7 @@
+{
+  "//": "lab.experiments.configure_baseline(\"demo\", \"EoT\", values=\"baseline-config.json\"). The fields depend on the Baseline: see lab.experiments.baseline_config(\"demo\", \"EoT\") for its fields and defaults. / 字段取决于 Baseline，可用 baseline_config 查看。",
+  "mas": "team",
+  "entry_agent": "Hub",
+  "params": {},
+  "controller_params": {}
+}

@@ -94,4 +94,14 @@ lab.experiments.delete("demo-3")
 
 结果与分析见[结果与分析](results.md)；带结果的完整实验包见[导出与导入](export-import.md)。
 
+## 从文件读取
+
+字段可以来自 JSON 文件，Key 取自环境变量（`"${NAME}"`）。模板：[`experiment.json`](../config-files/templates.md#experiment)、[`baseline-config.json`](../config-files/templates.md#baseline-config)、[`runs.json`](../config-files/templates.md#runs)。规则见[配置文件](../config-files/index.md)。
+
+```python
+lab.experiments.create("experiment.json")
+lab.experiments.configure_baseline("demo", "EoT", values="baseline-config.json")
+lab.experiments.create_runs("demo", from_file="runs.json")
+```
+
 示例脚本：[`09_experiments.py`](../examples/09-experiments.md)。参考：[实验与运行](../reference/experiments.md)。

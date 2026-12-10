@@ -11,6 +11,7 @@
 | `lab.plugins`、`agentlab.plugins` | 插件挂载与插件描述类。[agentlab.plugins](plugins.md) |
 | `lab.experiments`、`lab.runs` | 实验与运行（`agentlab.experiments`）。[实验与运行](experiments.md) |
 | `agentlab.analysis` | 在本地对结果行与样本做统计。[agentlab.analysis](analysis.md) |
+| `agentlab.configfile` | 从 JSON 文件读取配置（注释、用环境变量填入 `${NAME}`）。[配置文件](../config-files/index.md) |
 | `agentlab.replay` | `Replay` 与离线回放页面。[agentlab.replay](replay.md) |
 | `agentlab.AgentLabError` 及其子类 | 异常。[错误](../errors.md) |
 | `agentlab.__version__` | `"0.0.1"` |

@@ -82,4 +82,14 @@ lab.agents.delete("Solver")                                   # record, containe
 - `delete` is refused while tasks are linked to the Agent.
 - `unpause` resumes an Agent that a reproduce import created paused, see [Export & import](export-import.md).
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`agent.json`](../config-files/templates.md#agent), [`agent-config.json`](../config-files/templates.md#agent-config). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.agents.check(from_file="agent.json")                       # config: "agent-config.json" beside it
+lab.agents.config("Solver", path="solver.json")                # save, edit, then:
+lab.agents.configure("Solver", "solver.json")
+```
+
 Example script: [`03_agents.py`](../examples/03-agents.md). Reference: [Resources](../reference/resources.md#agents).

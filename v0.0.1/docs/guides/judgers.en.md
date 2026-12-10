@@ -24,4 +24,12 @@ lab.judgers.update(judge["id"], description="strict grading")
 lab.judgers.delete(judge["id"])
 ```
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`judger.json`](../config-files/templates.md#judger). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.judgers.create(from_file="judger.json")
+```
+
 Example script: [`02_mcp_judgers.py`](../examples/02-mcp-judgers.md). Reference: [Resources](../reference/resources.md#mcp-servers-and-judgers).

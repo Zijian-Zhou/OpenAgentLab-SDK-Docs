@@ -16,8 +16,8 @@
 
 | 方法 | 说明 | 返回值 |
 |---|---|---|
-| `create(**fields)` | `POST <path>`，字段以 JSON 发送。 | `dict`（新记录） |
-| `update(key, **fields)` | `PATCH <path>/<key>`：只修改传入的字段。 | `dict` |
+| `create(from_file=None, **fields)` | `POST <path>`，字段以 JSON 发送。`from_file`：包含字段的 [JSON 文件](../config-files/index.md)（或 dict），关键字参数优先。 | `dict`（新记录） |
+| `update(key, from_file=None, **fields)` | `PATCH <path>/<key>`：只修改传入的字段（文件中的与关键字参数）。 | `dict` |
 | `delete(key)` | `DELETE <path>/<key>`。 | `None` |
 
 ## LLM 与 Embedding {#llms-and-embeddings}
@@ -50,10 +50,10 @@ scope：`list` / `get` 需要 `llms:read`；`create` / `update` / `delete` 需�
 |---|---|---|---|
 | `list(page_size=200, retired=False, **filters)` | Agent 列表；`retired=True` 包含已退役的 Agent。 | `list[dict]` | `agents:read` |
 | `get(key)` | 一个 Agent。 | `dict` | `agents:read` |
-| `create(name, host, llm, base_agent, *, dry_run=False, **options)` | 在 Host Node `host` 上新建 Agent 容器，检查规则与「新建 Agent」向导相同。`options`：`port`、`image`、`llm_api_key`、`base_agent_params`（字典）、`template`、`config`（字典，合并进配置）、`memory`（`{plugin, params, embedding}`）、`mcp_servers`（名称列表）、`web_enabled`、`web_password`。 | `{"agent", "command"}`；`dry_run=True` 时只返回检查后的掩码配置 | `agents:write` |
-| `check(name, host, llm, base_agent, **options)` | 即 `create(..., dry_run=True, ...)`：只检查。 | `dict` | `agents:write` |
-| `config(key)` | 当前生效的配置（密钥已掩码）及其版本。 | `dict` | `agents:read` |
-| `configure(key, config, notes="")` | 新的配置版本；掩码的密钥保留原值。会重建容器。 | `dict` | `agents:write` |
+| `create(name=None, host=None, llm=None, base_agent=None, *, from_file=None, dry_run=False, **options)` | 在 Host Node `host` 上新建 Agent 容器，检查规则与「新建 Agent」向导相同。`options`：`port`、`image`、`llm_api_key`、`base_agent_params`（字典）、`template`、`config`（字典，合并进配置）、`memory`（`{plugin, params, embedding}`）、`mcp_servers`（名称列表）、`web_enabled`、`web_password`。`from_file`：包含这些字段的 [JSON 文件](../config-files/index.md)（含 `name`、`host`、`llm`、`base_agent`，参数优先）；`config`、`base_agent_params`、`memory` 也可为 `.json` 路径。四者有任一处都未给出时**抛出** `AgentLabError`。 | `{"agent", "command"}`；`dry_run=True` 时只返回检查后的掩码配置 | `agents:write` |
+| `check(name=None, host=None, llm=None, base_agent=None, *, from_file=None, **options)` | 即 `create(..., dry_run=True, ...)`：只检查。 | `dict` | `agents:write` |
+| `config(key, path=None)` | 当前生效的配置（密钥已掩码）及其版本。`path`：同时把配置本身（`"config"`）写入该 JSON 文件，供 `configure(key, path)` 使用。 | `dict` | `agents:read` |
+| `configure(key, config, notes="")` | 新的配置版本；掩码的密钥保留原值。会重建容器。`config`：dict 或 JSON 文件。 | `dict` | `agents:write` |
 | `start(key)` / `stop(key)` / `restart(key)` | 生命周期操作。 | 命令 `dict` | `agents:write` |
 | `rebuild(key, image=None)` | 重建容器，可指定新镜像。 | 命令 `dict` | `agents:write` |
 | `unpause(key)` | 恢复复现导入时处于暂停状态的 Agent。 | 命令 `dict` | `agents:write` |
@@ -100,8 +100,8 @@ scope：`list` / `get` 需要 `llms:read`；`create` / `update` / `delete` 需�
 | 方法 | 说明 | 返回值 | scope |
 |---|---|---|---|
 | `list(page_size=200, **filters)` / `get(key)` | 拓扑列表 / 一个拓扑。 | `list[dict]` / `dict` | `topologies:read` |
-| `create(name, topology="decentralized", *, agents=(), coordinator=None, description="")` | 新建类型为 `topology` 的拓扑（`star`、`tree`、`chain`、`layered`、`dag`、`decentralized`、`fully_connected`、`ring`、`blackboard`、`custom_graph`、`dynamic`、`hybrid`）。 | `dict` | `topologies:write` |
-| `update(key, **fields)` | `name`、`description`、`topology`、`status`、`coordinator`、`agents`（成员替换为给定列表）。 | `dict` | `topologies:write` |
+| `create(name=None, topology=None, *, agents=None, coordinator=None, description=None, from_file=None)` | 新建类型为 `topology` 的拓扑（默认 `decentralized`；`star`、`tree`、`chain`、`layered`、`dag`、`decentralized`、`fully_connected`、`ring`、`blackboard`、`custom_graph`、`dynamic`、`hybrid`）。`from_file`：包含这些字段的 JSON 文件，参数优先。 | `dict` | `topologies:write` |
+| `update(key, from_file=None, **fields)` | `name`、`description`、`topology`、`status`、`coordinator`、`agents`（成员替换为给定列表）；可来自 JSON 文件和 / 或关键字参数。 | `dict` | `topologies:write` |
 | `link(key, sources, targets, *, relation="peer", bidirectional=False, enabled=True)` | 在每个源与每个目标之间建立拓扑类型允许的连接；`sources` / `targets` 为名称或名称列表。 | `{"created", "skipped", "rejected"}` | `topologies:write` |
 | `set_link(key, link, enabled)` | 启用或停用连接 `link`（连接 id）。 | `dict` | `topologies:write` |
 | `unlink(key, link)` | 删除连接 `link`。 | `None` | `topologies:write` |
@@ -115,7 +115,7 @@ scope：`list` / `get` 需要 `llms:read`；`create` / `update` / `delete` 需�
 |---|---|---|---|
 | `list(page_size=200, roots=False, agent=None, status=None)` | 任务列表；`roots=True` 只列根任务；可按 Agent 名称与状态筛选。 | `list[dict]` | `tasks:read` |
 | `get(task_id)` | 一条任务记录。 | `dict` | `tasks:read` |
-| `submit(agent, task, *, mas=None, strategy=None, params=None, controller_params=None)` | 把 `task`（文本）发给 Agent `agent`：单 Agent 模式，或经 MAS `mas` 协同（带 `strategy`、`params`、`controller_params`）。任务记录在 Agent 上报后出现。 | `{"task_id", ...}` | `tasks:write` |
+| `submit(agent=None, task=None, *, mas=None, strategy=None, params=None, controller_params=None, from_file=None)` | 把 `task`（文本）发给 Agent `agent`：单 Agent 模式，或经 MAS `mas` 协同（带 `strategy`、`params`、`controller_params`）。任务记录在 Agent 上报后出现。`from_file`：包含这些字段的 JSON 文件（参数优先）；`params` / `controller_params` 也可为 `.json` 路径。 | `{"task_id", ...}` | `tasks:write` |
 | `wait(task_id, timeout=900, interval=5)` | 轮询直至任务结束（状态不再是 `running`、`pending`、`submitted`、`working`）；尚未上报时的 `NotFound` 会被忽略。超过 `timeout` **抛出** `AgentLabError`。 | `dict` | `tasks:read` |
 | `replay(task_id)` | 任务页的回放数据。Agent 无法提供时**抛出** `AgentLabError`，`status` 为 502，`code` 为 `"replay_unavailable"`。 | [`Replay`](replay.md) | `tasks:read` |
 | `export(task_id, path=None)` | 将任务树（从根任务起）写成 `.zip`，路径为 `path`（默认 `task-<前 8 位>.zip`）。 | `str`（路径） | `experiments:export` |

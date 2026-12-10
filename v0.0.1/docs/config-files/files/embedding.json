@@ -1,0 +1,12 @@
+{
+  "//": "lab.embeddings.create(from_file=\"embedding.json\"). params may also be a path to another .json file. / params 也可以是另一个 .json 文件的路径。",
+  "name": "my-embedding",
+  "provider": "openai",
+  "model_name": "text-embedding-3-small",
+  "package": "openai",
+  "url": "https://api.openai.com/v1",
+  "api_key": "${OPENAI_API_KEY}",
+  "dims": 1536,
+  "params": {},
+  "description": "Example Embedding entry / 示例 Embedding 条目"
+}

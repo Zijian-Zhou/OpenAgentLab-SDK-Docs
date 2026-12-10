@@ -19,12 +19,15 @@ Published site: <https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/>
 ├── .github/workflows/pages.yml   # builds every v*/mkdocs.yml and deploys to GitHub Pages
 ├── scripts/build_site.py         # builds all versions + the site root (used locally and by CI)
 ├── scripts/sync_examples.py      # copies a version's example scripts in and generates their pages
+├── scripts/sync_templates.py     # copies a version's configuration templates in and generates their page
 ├── requirements.txt              # pinned MkDocs, Material and i18n versions
 ├── v0.0.1/                       # one folder per SDK version
 │   ├── mkdocs.yml
 │   ├── examples.json             # titles / descriptions / run commands of the example pages
+│   ├── templates.json            # titles / calls / notes of the configuration templates
 │   └── docs/                     # pages: <page>.en.md (English, default) + <page>.zh.md (Chinese)
-│       └── examples/             # Examples: index.*.md (written by hand) + generated pages, files/ (scripts, zip)
+│       ├── examples/             # Examples: index.*.md (written by hand) + generated pages, files/ (scripts, zip)
+│       └── config-files/         # index.*.md (written by hand) + generated templates.*.md, files/ (JSON, zip)
 └── README.md
 ```
 
@@ -78,11 +81,22 @@ python scripts/sync_examples.py --version v0.0.1 --source ../v0.0.1/examples
 
 A script that is not listed in `examples.json` is reported; add it there (and to `nav` in `mkdocs.yml`).
 
+### Configuration templates
+
+*Guides · Configuration files · Templates* shows the SDK's JSON configuration templates (`<SDK version>/templates/`),
+each in a JSON block with a copy button and as a download, plus a zip of all of them. The page is generated: edit
+`<version>/templates.json` (and `config-files/index.*.md`), never `config-files/templates.*.md`. When the templates
+change, run:
+
+```bash
+python scripts/sync_templates.py --version v0.0.1 --source ../v0.0.1/templates
+```
+
 ### Add a new version
 
 1. Copy the latest version folder: `cp -r v0.0.1 v0.0.2`.
 2. In `v0.0.2/mkdocs.yml` update `site_name` (both languages) and `site_url`.
-3. Run `scripts/sync_examples.py` for the new version (see *Examples*). Update the pages for the changes of the new SDK version, in **both** languages (`*.en.md` and `*.zh.md`), and add
+3. Run `scripts/sync_examples.py` and `scripts/sync_templates.py` for the new version (see *Examples*, *Configuration templates*). Update the pages for the changes of the new SDK version, in **both** languages (`*.en.md` and `*.zh.md`), and add
    an entry to `changelog.en.md` / `changelog.zh.md` and `compatibility.en.md` / `compatibility.zh.md`.
 4. Check with `python scripts/build_site.py`, then push to `main`. No list needs editing: the script finds every
    `v*/mkdocs.yml`, sorts them by version number (`v0.0.10` after `v0.0.9`) and makes the highest one the redirect
@@ -108,12 +122,15 @@ names or addresses.
 ├── .github/workflows/pages.yml   # 构建所有 v*/mkdocs.yml 并部署到 GitHub Pages
 ├── scripts/build_site.py         # 构建全部版本与站点根目录（本地与 CI 共用）
 ├── scripts/sync_examples.py      # 复制某版本的示例脚本并生成示例页面
+├── scripts/sync_templates.py     # 复制某版本的配置模板并生成模板页面
 ├── requirements.txt              # 固定版本的 MkDocs、Material 与 i18n 插件
 ├── v0.0.1/                       # 每个 SDK 版本一个目录
 │   ├── mkdocs.yml
 │   ├── examples.json             # 示例页面的标题、说明与运行命令
+│   ├── templates.json            # 配置模板的标题、调用方式与说明
 │   └── docs/                     # 页面：<页面>.en.md（英文，默认）+ <页面>.zh.md（中文）
-│       └── examples/             # 示例：index.*.md（手写）+ 生成的页面、files/（脚本与 zip）
+│       ├── examples/             # 示例：index.*.md（手写）+ 生成的页面、files/（脚本与 zip）
+│       └── config-files/         # index.*.md（手写）+ 生成的 templates.*.md、files/（JSON 与 zip）
 └── README.md
 ```
 
@@ -162,11 +179,21 @@ python scripts/sync_examples.py --version v0.0.1 --source ../v0.0.1/examples
 
 未在 `examples.json` 中列出的脚本会被提示；请把它补进去（并加入 `mkdocs.yml` 的 `nav`）。
 
+### 配置模板
+
+“使用指南 · 配置文件 · 配置模板”页面展示 SDK 的 JSON 配置模板（`<SDK 版本>/templates/`）：每个模板以带复制按钮的 JSON
+代码块展示并可下载，另有全部模板的 zip。该页面是生成的：请修改 `<版本>/templates.json`（以及 `config-files/index.*.md`），
+不要直接改 `config-files/templates.*.md`。模板有变化时运行：
+
+```bash
+python scripts/sync_templates.py --version v0.0.1 --source ../v0.0.1/templates
+```
+
 ### 新增版本
 
 1. 复制最新的版本目录：`cp -r v0.0.1 v0.0.2`。
 2. 修改 `v0.0.2/mkdocs.yml` 中的 `site_name`（两种语言）与 `site_url`。
-3. 为新版本运行 `scripts/sync_examples.py`（见“示例”），并按新版本 SDK 的变化更新页面，**两种语言**（`*.en.md` 与 `*.zh.md`）同步修改，并在 `changelog.en.md` /
+3. 为新版本运行 `scripts/sync_examples.py` 与 `scripts/sync_templates.py`（见“示例”“配置模板”），并按新版本 SDK 的变化更新页面，**两种语言**（`*.en.md` 与 `*.zh.md`）同步修改，并在 `changelog.en.md` /
    `changelog.zh.md`、`compatibility.en.md` / `compatibility.zh.md` 中补充条目。
 4. 用 `python scripts/build_site.py` 检查后推送到 `main`。无需修改任何列表：脚本自动发现所有 `v*/mkdocs.yml`，
    按版本号排序（`v0.0.10` 排在 `v0.0.9` 之后），以最高版本作为跳转目标和版本选择器中的 `latest`；

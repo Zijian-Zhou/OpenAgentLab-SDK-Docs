@@ -1,0 +1,12 @@
+{
+  "//": "lab.topologies.create(from_file=\"topology.json\"). topology: star, tree, chain, layered, dag, decentralized, fully_connected, ring, blackboard, custom_graph, dynamic, hybrid; star and tree need a coordinator. / star、tree 需要 coordinator。",
+  "name": "team",
+  "topology": "star",
+  "coordinator": "Hub",
+  "agents": [
+    "Hub",
+    "W1",
+    "W2"
+  ],
+  "description": "Example topology / 示例拓扑"
+}

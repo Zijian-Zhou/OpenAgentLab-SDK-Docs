@@ -1,0 +1,12 @@
+{
+  "//": "lab.agents.check(from_file=\"agent.json\") then lab.agents.create(from_file=\"agent.json\"). config / base_agent_params / memory may also be paths to .json files (relative to this file). / 这三项也可以写成相对本文件的 .json 路径。",
+  "name": "Solver",
+  "host": "host-1",
+  "llm": "my-llm",
+  "base_agent": "agentlab",
+  "base_agent_params": {},
+  "mcp_servers": [],
+  "web_enabled": true,
+  "web_password": "${AGENT_WEB_PASSWORD}",
+  "config": "agent-config.json"
+}

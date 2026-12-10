@@ -37,4 +37,12 @@ lab.topologies.delete(team["id"])                             # into the recycle
 
 Topologies are used by collaborative tasks (`tasks.submit(..., mas=...)`) and by Baseline configuration (`mas`).
 
+## From a file
+
+The fields can come from a JSON file; keys come from environment variables (`"${NAME}"`). Templates: [`topology.json`](../config-files/templates.md#topology). Rules: [Configuration files](../config-files/index.md).
+
+```python
+lab.topologies.create(from_file="topology.json")
+```
+
 Example script: [`06_topologies.py`](../examples/06-topologies.md). Reference: [Resources](../reference/resources.md#topologies).

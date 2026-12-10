@@ -17,6 +17,10 @@ First version of `open-agentlab`, for AgentLab platform 0.3.13 (SDK API v1).
 - Experiments and runs: datasets, Baselines, scoring, Baseline configuration, configuration check, saved runs,
   run controls, archive, reuse, configuration export / import, results as rows or DataFrames, saved analyses,
   experiment packages (export; import in replay or reproduce mode).
+- Configuration files (`agentlab.configfile`): configurations from JSON files: `from_file=` on create / update and
+  `tasks.submit` / `experiments.create_runs`, JSON paths for dict options (Agent `config`, `params`, `values` ...),
+  `"//"` comments, `${NAME}` from environment variables; `agents.config(..., path=)` and
+  `experiments.export_config(..., path=)` save to files. Templates on the documentation's *Configuration templates* page.
 - `agentlab.analysis`: `correct_of`, `correct_count`, `accuracy`, `wilson`, `paired`, `pivot`, `group_by`.
 - Exceptions: `AgentLabError`, `ValidationError`, `AuthenticationError`, `PermissionDenied`, `NotFound`,
   `Conflict`, `IncompatiblePlatform`.
