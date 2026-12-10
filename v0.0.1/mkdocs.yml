@@ -4,10 +4,11 @@
 
 site_name: open-agentlab SDK v0.0.1
 site_description: Usage documentation for open-agentlab, the Python SDK of AgentLab.
-# Fill in the published address of this version (GitHub Pages), e.g.:
-# 填写本版本发布后的地址（GitHub Pages），例如：
-# site_url: https://<owner>.github.io/<docs-repo>/v0.0.1/
-# repo_url: https://github.com/<owner>/<sdk-repo>   # placeholder: the SDK repository / 占位：SDK 仓库
+# Published address of this version (GitHub Pages) / 本版本的发布地址（GitHub Pages）
+site_url: https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/v0.0.1/
+repo_url: https://github.com/Zijian-Zhou/OpenAgentLab-SDK-Docs
+repo_name: OpenAgentLab-SDK-Docs
+edit_uri: edit/main/v0.0.1/docs/
 
 docs_dir: docs
 use_directory_urls: true

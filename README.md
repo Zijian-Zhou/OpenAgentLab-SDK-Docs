@@ -10,7 +10,7 @@ English and Chinese with [Material for MkDocs](https://squidfunk.github.io/mkdoc
 [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n). GitHub Actions builds every version and
 publishes the result with GitHub Pages.
 
-Published site (placeholder, fill in after the first deployment): `https://<owner>.github.io/<docs-repo>/`
+Published site: <https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/>
 
 ### Layout
 
@@ -45,8 +45,7 @@ repository root (ignored by git).
 2. Every push to `main` (or a manual run of the *Deploy documentation* workflow) builds each `v*/mkdocs.yml`
    with `--strict` into `site/<version>/`, writes `site/index.html` (a redirect to the latest version, plus a list
    of all versions) and `site/versions.json` (read by the version selector), and deploys `site/` to GitHub Pages.
-3. After the first deployment, replace the placeholder `site_url` comment in each `mkdocs.yml` with the real
-   address, e.g. `https://<owner>.github.io/<docs-repo>/v0.0.1/`.
+3. Each `mkdocs.yml` sets `site_url` to its published address, e.g. `https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/v0.0.1/`.
 
 ### Add a new version
 
@@ -68,7 +67,7 @@ names or addresses.
 与 [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n) 编写中英文双语页面，由 GitHub Actions 构建
 所有版本并通过 GitHub Pages 发布。
 
-发布地址（占位，首次部署后填写）：`https://<owner>.github.io/<docs-repo>/`
+发布地址：<https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/>
 
 ### 目录结构
 
@@ -102,8 +101,7 @@ mkdocs build --strict -f v0.0.1/mkdocs.yml -d ../site/v0.0.1   # 与 CI 相同�
 2. 每次推送到 `main`（或手动运行 *Deploy documentation* 工作流）时，工作流以 `--strict` 将每个 `v*/mkdocs.yml`
    构建到 `site/<版本>/`，生成 `site/index.html`（跳转到最新版本，并列出全部版本）与 `site/versions.json`
    （供版本选择器读取），然后把 `site/` 部署到 GitHub Pages。
-3. 首次部署后，将各 `mkdocs.yml` 中 `site_url` 的占位注释改为实际地址，例如
-   `https://<owner>.github.io/<docs-repo>/v0.0.1/`。
+3. 各 `mkdocs.yml` 的 `site_url` 为该版本的发布地址，例如 `https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/v0.0.1/`。
 
 ### 新增版本
 
