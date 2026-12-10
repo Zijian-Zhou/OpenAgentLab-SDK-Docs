@@ -37,4 +37,4 @@ lab.topologies.delete(team["id"])                             # 移入回收站�
 
 拓扑用于协同任务（`tasks.submit(..., mas=...)`）与 Baseline 配置（`mas`）。
 
-示例脚本：`examples/06_topologies.py`。参考：[资源](../reference/resources.md#topologies)。
+示例脚本：[`06_topologies.py`](../examples/06-topologies.md)。参考：[资源](../reference/resources.md#topologies)。

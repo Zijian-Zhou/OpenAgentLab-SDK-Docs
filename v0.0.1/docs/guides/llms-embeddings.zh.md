@@ -35,4 +35,4 @@ emb = lab.embeddings.create(name="my-embedding", provider="openai", model_name="
 平台按其条目表单的规则校验字段；输入不合法时抛出 `ValidationError`，`details` 中给出各字段的错误信息。
 新的模型提供方实现以插件形式挂载，参见[插件](plugins.md)（`plugins.LLM`、`plugins.Embedding`）。
 
-示例脚本：`examples/01_llms_embeddings.py`。参考：[资源](../reference/resources.md#llms-and-embeddings)。
+示例脚本：[`01_llms_embeddings.py`](../examples/01-llms-embeddings.md)。参考：[资源](../reference/resources.md#llms-and-embeddings)。

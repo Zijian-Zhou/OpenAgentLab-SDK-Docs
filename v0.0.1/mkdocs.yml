@@ -96,6 +96,19 @@ plugins:
             Errors: 错误
             More: 更多
             Examples: 示例
+            00 · Connect: 00 · 连接
+            01 · LLM & Embedding: 01 · LLM 与 Embedding
+            02 · MCP & Judgers: 02 · MCP 与 Judger
+            03 · Agents: 03 · Agent
+            04 · Datasets: 04 · 数据集
+            05 · Baselines: 05 · Baseline
+            06 · Topologies: 06 · 拓扑
+            07 · Tasks & replay: 07 · 任务与回放
+            08 · Register a plugin: 08 · 注册插件
+            09 · Experiments & runs: 09 · 实验与运行
+            10 · Results & analysis: 10 · 结果与分析
+            11 · Export & import: 11 · 导出与导入
+            Shared helpers: 共用工具
             Version compatibility: 版本兼容
             Changelog: 更新日志
 
@@ -149,6 +162,20 @@ nav:
       - agentlab.replay: reference/replay.md
       - Errors: errors.md
   - More:
-      - Examples: examples.md
+      - Examples:
+          - Overview: examples/index.md
+          - 00 · Connect: examples/00-connect.md
+          - 01 · LLM & Embedding: examples/01-llms-embeddings.md
+          - 02 · MCP & Judgers: examples/02-mcp-judgers.md
+          - 03 · Agents: examples/03-agents.md
+          - 04 · Datasets: examples/04-datasets.md
+          - 05 · Baselines: examples/05-baselines.md
+          - 06 · Topologies: examples/06-topologies.md
+          - 07 · Tasks & replay: examples/07-tasks.md
+          - 08 · Register a plugin: examples/08-plugins-register.md
+          - 09 · Experiments & runs: examples/09-experiments.md
+          - 10 · Results & analysis: examples/10-results-analysis.md
+          - 11 · Export & import: examples/11-export-import.md
+          - Shared helpers: examples/common.md
       - Version compatibility: compatibility.md
       - Changelog: changelog.md

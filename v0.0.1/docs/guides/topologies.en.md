@@ -37,4 +37,4 @@ lab.topologies.delete(team["id"])                             # into the recycle
 
 Topologies are used by collaborative tasks (`tasks.submit(..., mas=...)`) and by Baseline configuration (`mas`).
 
-Example script: `examples/06_topologies.py`. Reference: [Resources](../reference/resources.md#topologies).
+Example script: [`06_topologies.py`](../examples/06-topologies.md). Reference: [Resources](../reference/resources.md#topologies).

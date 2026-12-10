@@ -99,4 +99,4 @@ lab.experiments.delete("demo-3")
 
 Results and analysis: [Results & analysis](results.md). Packages with results: [Export & import](export-import.md).
 
-Example script: `examples/09_experiments.py`. Reference: [Experiments & Runs](../reference/experiments.md).
+Example script: [`09_experiments.py`](../examples/09-experiments.md). Reference: [Experiments & Runs](../reference/experiments.md).

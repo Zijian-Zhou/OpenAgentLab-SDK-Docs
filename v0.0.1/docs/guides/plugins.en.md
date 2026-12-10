@@ -90,5 +90,5 @@ lab.plugins.unmount("controller", "vote")
 
 In `mount`, each file is a path or `(filename, bytes)`.
 
-Example script: `examples/08_plugins_register.py` with `examples/plugins/sdk_example_vote.py`.
+Example script: [`08_plugins_register.py`](../examples/08-plugins-register.md) with `examples/plugins/sdk_example_vote.py`.
 Reference: [agentlab.plugins](../reference/plugins.md).

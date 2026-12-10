@@ -22,4 +22,4 @@ lab.mcp.update(server["id"], description="web search tools")
 lab.mcp.delete("search")
 ```
 
-Example script: `examples/02_mcp_judgers.py`. Reference: [Resources](../reference/resources.md#mcp-servers-and-judgers).
+Example script: [`02_mcp_judgers.py`](../examples/02-mcp-judgers.md). Reference: [Resources](../reference/resources.md#mcp-servers-and-judgers).

@@ -89,5 +89,5 @@ All content is embedded as JSON and rendered with `textContent`, so HTML inside 
 `export(task_id, path=None)` writes the task's whole tree (from its root) as a `.zip`; `import_package(file)`
 imports such a package read-only with its replay. See [Export & import](export-import.md#tasks).
 
-Example script: `examples/07_tasks.py` (`--show` opens a replay). Reference: [Resources](../reference/resources.md#tasks),
+Example script: [`07_tasks.py`](../examples/07-tasks.md) (`--show` opens a replay). Reference: [Resources](../reference/resources.md#tasks),
 [agentlab.replay](../reference/replay.md).

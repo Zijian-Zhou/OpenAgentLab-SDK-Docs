@@ -51,4 +51,4 @@ print(state["import_status"], state.get("import_message"), state.get("items"))  
 lab.datasets.delete(ds["id"])
 ```
 
-Example script: `examples/04_datasets.py`. Reference: [Resources](../reference/resources.md#datasets).
+Example script: [`04_datasets.py`](../examples/04-datasets.md). Reference: [Resources](../reference/resources.md#datasets).

@@ -79,4 +79,4 @@ lab.agents.delete("Solver")                                   # 删除记录、�
 - 存在关联任务时，`delete` 会被拒绝。
 - `unpause` 用于恢复复现导入时以暂停状态创建的 Agent，参见[导出与导入](export-import.md)。
 
-示例脚本：`examples/03_agents.py`。参考：[资源](../reference/resources.md#agents)。
+示例脚本：[`03_agents.py`](../examples/03-agents.md)。参考：[资源](../reference/resources.md#agents)。

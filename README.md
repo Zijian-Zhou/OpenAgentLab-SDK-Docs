@@ -18,10 +18,13 @@ Published site: <https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/>
 .
 ├── .github/workflows/pages.yml   # builds every v*/mkdocs.yml and deploys to GitHub Pages
 ├── scripts/build_site.py         # builds all versions + the site root (used locally and by CI)
+├── scripts/sync_examples.py      # copies a version's example scripts in and generates their pages
 ├── requirements.txt              # pinned MkDocs, Material and i18n versions
 ├── v0.0.1/                       # one folder per SDK version
 │   ├── mkdocs.yml
+│   ├── examples.json             # titles / descriptions / run commands of the example pages
 │   └── docs/                     # pages: <page>.en.md (English, default) + <page>.zh.md (Chinese)
+│       └── examples/             # Examples: index.*.md (written by hand) + generated pages, files/ (scripts, zip)
 └── README.md
 ```
 
@@ -62,11 +65,24 @@ build, not under `mkdocs serve`.
    A strict-mode warning in any version fails the run, and the previous deployment stays online.
 3. Each `mkdocs.yml` sets `site_url` to its published address, e.g. `https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/v0.0.1/`.
 
+### Examples
+
+The *Examples* section shows the SDK's example scripts: one page per script, with its source and a download link,
+plus a zip of all scripts. The pages are generated: edit `<version>/examples.json` (and `examples/index.*.md`),
+never the generated `examples/<script>.*.md`. When the SDK's examples change, run in the AgentLab repository (the SDK
+sources sit next to this folder) and push the result:
+
+```bash
+python scripts/sync_examples.py --version v0.0.1 --source ../v0.0.1/examples
+```
+
+A script that is not listed in `examples.json` is reported; add it there (and to `nav` in `mkdocs.yml`).
+
 ### Add a new version
 
 1. Copy the latest version folder: `cp -r v0.0.1 v0.0.2`.
 2. In `v0.0.2/mkdocs.yml` update `site_name` (both languages) and `site_url`.
-3. Update the pages for the changes of the new SDK version, in **both** languages (`*.en.md` and `*.zh.md`), and add
+3. Run `scripts/sync_examples.py` for the new version (see *Examples*). Update the pages for the changes of the new SDK version, in **both** languages (`*.en.md` and `*.zh.md`), and add
    an entry to `changelog.en.md` / `changelog.zh.md` and `compatibility.en.md` / `compatibility.zh.md`.
 4. Check with `python scripts/build_site.py`, then push to `main`. No list needs editing: the script finds every
    `v*/mkdocs.yml`, sorts them by version number (`v0.0.10` after `v0.0.9`) and makes the highest one the redirect
@@ -91,10 +107,13 @@ names or addresses.
 .
 ├── .github/workflows/pages.yml   # 构建所有 v*/mkdocs.yml 并部署到 GitHub Pages
 ├── scripts/build_site.py         # 构建全部版本与站点根目录（本地与 CI 共用）
+├── scripts/sync_examples.py      # 复制某版本的示例脚本并生成示例页面
 ├── requirements.txt              # 固定版本的 MkDocs、Material 与 i18n 插件
 ├── v0.0.1/                       # 每个 SDK 版本一个目录
 │   ├── mkdocs.yml
+│   ├── examples.json             # 示例页面的标题、说明与运行命令
 │   └── docs/                     # 页面：<页面>.en.md（英文，默认）+ <页面>.zh.md（中文）
+│       └── examples/             # 示例：index.*.md（手写）+ 生成的页面、files/（脚本与 zip）
 └── README.md
 ```
 
@@ -131,11 +150,23 @@ python -m http.server 8000 -d /tmp/pages   # 打开 http://127.0.0.1:8000/OpenAg
    然后由工作流把 `site/` 部署到 GitHub Pages。任一版本在严格模式下出现警告都会使本次运行失败，线上保留上一次的部署。
 3. 各 `mkdocs.yml` 的 `site_url` 为该版本的发布地址，例如 `https://zijian-zhou.github.io/OpenAgentLab-SDK-Docs/v0.0.1/`。
 
+### 示例
+
+“示例”部分展示 SDK 的示例脚本：每个脚本一页，含源代码与下载链接，另有全部脚本的 zip。这些页面是生成的：请修改
+`<版本>/examples.json`（以及 `examples/index.*.md`），不要直接改生成的 `examples/<脚本>.*.md`。SDK 的示例有变化时，
+在 AgentLab 仓库中（SDK 源码就在本目录旁）运行下面的命令，再推送结果：
+
+```bash
+python scripts/sync_examples.py --version v0.0.1 --source ../v0.0.1/examples
+```
+
+未在 `examples.json` 中列出的脚本会被提示；请把它补进去（并加入 `mkdocs.yml` 的 `nav`）。
+
 ### 新增版本
 
 1. 复制最新的版本目录：`cp -r v0.0.1 v0.0.2`。
 2. 修改 `v0.0.2/mkdocs.yml` 中的 `site_name`（两种语言）与 `site_url`。
-3. 按新版本 SDK 的变化更新页面，**两种语言**（`*.en.md` 与 `*.zh.md`）同步修改，并在 `changelog.en.md` /
+3. 为新版本运行 `scripts/sync_examples.py`（见“示例”），并按新版本 SDK 的变化更新页面，**两种语言**（`*.en.md` 与 `*.zh.md`）同步修改，并在 `changelog.en.md` /
    `changelog.zh.md`、`compatibility.en.md` / `compatibility.zh.md` 中补充条目。
 4. 用 `python scripts/build_site.py` 检查后推送到 `main`。无需修改任何列表：脚本自动发现所有 `v*/mkdocs.yml`，
    按版本号排序（`v0.0.10` 排在 `v0.0.9` 之后），以最高版本作为跳转目标和版本选择器中的 `latest`；

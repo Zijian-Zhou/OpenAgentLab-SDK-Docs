@@ -15,4 +15,4 @@ print(lab.baselines.get(3))
   [Experiments & runs](experiments.md#configure-baselines) (scope `experiments:write`).
 - The `baselines:write` scope can be issued but no SDK API endpoint uses it yet.
 
-Example script: `examples/05_baselines.py`. Reference: [Resources](../reference/resources.md#baselines).
+Example script: [`05_baselines.py`](../examples/05-baselines.md). Reference: [Resources](../reference/resources.md#baselines).

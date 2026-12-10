@@ -82,5 +82,5 @@ model = replay.model()                       # 页面所画的数据：summary�
 `export(task_id, path=None)` 将任务所在的整棵任务树（从根任务起）写成 `.zip`；`import_package(file)` 以只读方式导入
 这样的包及其回放。参见[导出与导入](export-import.md#tasks)。
 
-示例脚本：`examples/07_tasks.py`（`--show` 打开回放）。参考：[资源](../reference/resources.md#tasks)、
+示例脚本：[`07_tasks.py`](../examples/07-tasks.md)（`--show` 打开回放）。参考：[资源](../reference/resources.md#tasks)、
 [agentlab.replay](../reference/replay.md)。

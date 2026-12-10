@@ -78,5 +78,5 @@ older = lab.experiments.analysis("demo", analysis_id=saved["id"])
 every = lab.experiments.analyses("demo")         # all saved analyses
 ```
 
-Example script: `examples/10_results_analysis.py` (`--demo` runs offline without a token).
+Example script: [`10_results_analysis.py`](../examples/10-results-analysis.md) (`--demo` runs offline without a token).
 Reference: [agentlab.analysis](../reference/analysis.md), [Experiments & Runs](../reference/experiments.md).

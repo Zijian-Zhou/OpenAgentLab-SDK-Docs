@@ -89,5 +89,5 @@ lab.plugins.unmount("controller", "vote")
 
 `mount` 中的每个文件可以是路径或 `(filename, bytes)`。
 
-示例脚本：`examples/08_plugins_register.py` 与 `examples/plugins/sdk_example_vote.py`。
+示例脚本：[`08_plugins_register.py`](../examples/08-plugins-register.md) 与 `examples/plugins/sdk_example_vote.py`。
 参考：[agentlab.plugins](../reference/plugins.md)。

@@ -14,4 +14,4 @@ print(lab.baselines.get(3))
   [实验与运行](experiments.md#configure-baselines)（scope `experiments:write`）。
 - `baselines:write` 可以签发，但目前没有 SDK API 端点使用它。
 
-示例脚本：`examples/05_baselines.py`。参考：[资源](../reference/resources.md#baselines)。
+示例脚本：[`05_baselines.py`](../examples/05-baselines.md)。参考：[资源](../reference/resources.md#baselines)。

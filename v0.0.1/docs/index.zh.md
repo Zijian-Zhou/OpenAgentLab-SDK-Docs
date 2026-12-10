@@ -36,7 +36,7 @@ for agent in lab.agents.list():
 - 安全连接：[配置与连接](configuration.md)、[认证与权限](authentication.md)、[安全传输](security.md)。
 - 按任务查阅：从 [Agent](guides/agents.md) 或[实验与运行](guides/experiments.md)开始。
 - 全部类与方法：[API 参考](reference/index.md)。
-- 可运行的脚本：[示例](examples.md)。
+- 可运行的脚本：[示例](examples/index.md)。
 
 !!! note "版本"
     本文档对应 **open-agentlab 0.0.1**，使用 AgentLab 平台 **0.3.13** 及以上版本的 SDK API **v1**。

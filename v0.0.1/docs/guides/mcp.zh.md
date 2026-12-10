@@ -21,4 +21,4 @@ lab.mcp.update(server["id"], description="web search tools")
 lab.mcp.delete("search")
 ```
 
-示例脚本：`examples/02_mcp_judgers.py`。参考：[资源](../reference/resources.md#mcp-servers-and-judgers)。
+示例脚本：[`02_mcp_judgers.py`](../examples/02-mcp-judgers.md)。参考：[资源](../reference/resources.md#mcp-servers-and-judgers)。

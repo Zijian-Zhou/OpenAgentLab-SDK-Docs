@@ -72,5 +72,5 @@ lab.tasks.replay(imported["task_id"]).show()            # 使用包内保存的�
 `lab.experiments.export_config(key)` / `import_config(config, name=None)` 只复制实验的配置 JSON，不含结果，参见
 [实验与运行](experiments.md#whole-experiment)。
 
-示例脚本：`examples/11_export_import.py`。参考：[实验与运行](../reference/experiments.md)、
+示例脚本：[`11_export_import.py`](../examples/11-export-import.md)。参考：[实验与运行](../reference/experiments.md)、
 [资源](../reference/resources.md#tasks)。

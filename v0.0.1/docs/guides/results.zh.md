@@ -77,5 +77,5 @@ older = lab.experiments.analysis("demo", analysis_id=saved["id"])
 every = lab.experiments.analyses("demo")         # 全部已保存的分析
 ```
 
-示例脚本：`examples/10_results_analysis.py`（`--demo` 无需 Token 即可离线运行）。
+示例脚本：[`10_results_analysis.py`](../examples/10-results-analysis.md)（`--demo` 无需 Token 即可离线运行）。
 参考：[agentlab.analysis](../reference/analysis.md)、[实验与运行](../reference/experiments.md)。

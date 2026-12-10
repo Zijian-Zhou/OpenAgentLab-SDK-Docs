@@ -94,4 +94,4 @@ lab.experiments.delete("demo-3")
 
 结果与分析见[结果与分析](results.md)；带结果的完整实验包见[导出与导入](export-import.md)。
 
-示例脚本：`examples/09_experiments.py`。参考：[实验与运行](../reference/experiments.md)。
+示例脚本：[`09_experiments.py`](../examples/09-experiments.md)。参考：[实验与运行](../reference/experiments.md)。

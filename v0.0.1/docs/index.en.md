@@ -38,7 +38,7 @@ for agent in lab.agents.list():
   [Secure transport](security.md).
 - Task-oriented guides: start with [Agents](guides/agents.md) or [Experiments & runs](guides/experiments.md).
 - Every class and method: the [API reference](reference/index.md).
-- Runnable scripts: [Examples](examples.md).
+- Runnable scripts: [Examples](examples/index.md).
 
 !!! note "Version"
     This documentation describes **open-agentlab 0.0.1**, which speaks SDK API **v1** of AgentLab platform

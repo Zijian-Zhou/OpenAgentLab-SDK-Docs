@@ -50,4 +50,4 @@ print(state["import_status"], state.get("import_message"), state.get("items"))  
 lab.datasets.delete(ds["id"])
 ```
 
-示例脚本：`examples/04_datasets.py`。参考：[资源](../reference/resources.md#datasets)。
+示例脚本：[`04_datasets.py`](../examples/04-datasets.md)。参考：[资源](../reference/resources.md#datasets)。

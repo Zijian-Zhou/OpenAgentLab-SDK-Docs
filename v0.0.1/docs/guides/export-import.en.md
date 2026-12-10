@@ -78,5 +78,5 @@ and topologies a reproduce import created: remove them on the platform pages (Ag
 `lab.experiments.export_config(key)` / `import_config(config, name=None)` copy an experiment's configuration JSON
 without results, see [Experiments & runs](experiments.md#whole-experiment).
 
-Example script: `examples/11_export_import.py`. Reference: [Experiments & Runs](../reference/experiments.md),
+Example script: [`11_export_import.py`](../examples/11-export-import.md). Reference: [Experiments & Runs](../reference/experiments.md),
 [Resources](../reference/resources.md#tasks).

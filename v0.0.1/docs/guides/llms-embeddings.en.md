@@ -37,4 +37,4 @@ The platform validates the fields as its own entry form does; invalid input rais
 field messages in `details`. Implementations of new providers are mounted as plugins, see
 [Plugins](plugins.md) (`plugins.LLM`, `plugins.Embedding`).
 
-Example script: `examples/01_llms_embeddings.py`. Reference: [Resources](../reference/resources.md#llms-and-embeddings).
+Example script: [`01_llms_embeddings.py`](../examples/01-llms-embeddings.md). Reference: [Resources](../reference/resources.md#llms-and-embeddings).

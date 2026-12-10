@@ -82,4 +82,4 @@ lab.agents.delete("Solver")                                   # record, containe
 - `delete` is refused while tasks are linked to the Agent.
 - `unpause` resumes an Agent that a reproduce import created paused, see [Export & import](export-import.md).
 
-Example script: `examples/03_agents.py`. Reference: [Resources](../reference/resources.md#agents).
+Example script: [`03_agents.py`](../examples/03-agents.md). Reference: [Resources](../reference/resources.md#agents).
