@@ -1,0 +1,113 @@
+# Build every documentation version (v*/mkdocs.yml) into site/<version>/ and deploy to GitHub Pages.
+# The root of the site gets index.html (redirect to the latest version) and versions.json (version list).
+# 将每个文档版本（v*/mkdocs.yml）构建到 site/<版本>/ 并部署到 GitHub Pages；
+# 站点根目录生成 index.html（跳转到最新版本）与 versions.json（版本列表）。
+name: Deploy documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install documentation tools
+        run: pip install -r requirements.txt
+
+      - name: Build every version
+        run: |
+          set -euo pipefail
+          rm -rf site
+          mkdir -p site
+          found=0
+          for config in v*/mkdocs.yml; do
+            [ -f "$config" ] || continue
+            version="$(dirname "$config")"
+            echo "Building $version"
+            mkdocs build --strict -f "$config" -d "$GITHUB_WORKSPACE/site/$version"
+            found=1
+          done
+          if [ "$found" -ne 1 ]; then
+            echo "No v*/mkdocs.yml found" >&2
+            exit 1
+          fi
+
+      - name: Write index.html and versions.json
+        run: |
+          python - <<'PY'
+          import html
+          import json
+          import pathlib
+          import re
+
+          site = pathlib.Path("site")
+
+          def key(name):
+              return tuple(int(part) if part.isdigit() else part for part in re.split(r"[.\-]", name.lstrip("v")))
+
+          versions = sorted((p.name for p in site.iterdir() if p.is_dir() and p.name.startswith("v")), key=key, reverse=True)
+          latest = versions[0]
+          # mike-compatible list, read by the Material version selector (extra.version.provider: mike)
+          entries = [{"version": v, "title": v, "aliases": ["latest"] if v == latest else []} for v in versions]
+          (site / "versions.json").write_text(json.dumps(entries, indent=2), encoding="utf-8")
+
+          items = "\n".join(f'      <li><a href="./{html.escape(v)}/">{html.escape(v)}</a></li>' for v in versions)
+          page = f"""<!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>open-agentlab SDK documentation</title>
+            <meta http-equiv="refresh" content="0; url=./{latest}/">
+            <link rel="canonical" href="./{latest}/">
+          </head>
+          <body>
+            <p>Redirecting to the latest version / 正在跳转到最新版本: <a href="./{latest}/">{latest}</a></p>
+            <p>All versions / 所有版本:</p>
+            <ul>
+          {items}
+            </ul>
+          </body>
+          </html>
+          """
+          (site / "index.html").write_text(page, encoding="utf-8")
+          print("versions:", versions, "latest:", latest)
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

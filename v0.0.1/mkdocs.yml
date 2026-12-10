@@ -1,0 +1,153 @@
+# MkDocs project for the open-agentlab Python SDK v0.0.1 documentation (English + Chinese).
+# Build locally from the repository root:  mkdocs serve -f v0.0.1/mkdocs.yml
+# open-agentlab Python SDK v0.0.1 文档的 MkDocs 工程（英文 + 中文）。在仓库根目录本地预览：mkdocs serve -f v0.0.1/mkdocs.yml
+
+site_name: open-agentlab SDK v0.0.1
+site_description: Usage documentation for open-agentlab, the Python SDK of AgentLab.
+# Fill in the published address of this version (GitHub Pages), e.g.:
+# 填写本版本发布后的地址（GitHub Pages），例如：
+# site_url: https://<owner>.github.io/<docs-repo>/v0.0.1/
+# repo_url: https://github.com/<owner>/<sdk-repo>   # placeholder: the SDK repository / 占位：SDK 仓库
+
+docs_dir: docs
+use_directory_urls: true
+strict: true
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh
+          name: 中文
+          build: true
+          site_name: open-agentlab SDK v0.0.1 文档
+          site_description: AgentLab 的 Python SDK open-agentlab 使用文档。
+          nav_translations:
+            Home: 首页
+            Getting started: 入门
+            Installation: 安装
+            Quick start: 快速开始
+            Configuration & connection: 配置与连接
+            Authentication & scopes: 认证与权限
+            Secure transport: 安全传输
+            Guides: 使用指南
+            LLM & Embedding: LLM 与 Embedding
+            MCP servers: MCP 服务器
+            Judgers: LLM Judger
+            Agents: Agent
+            Datasets: 数据集
+            Baselines: Baseline
+            Topologies: 拓扑
+            Tasks & replay: 任务与回放
+            Plugins: 插件
+            Experiments & runs: 实验与运行
+            Results & analysis: 结果与分析
+            Export & import: 导出与导入
+            API reference: API 参考
+            Overview: 概览
+            Client: Client
+            Resources: 资源
+            agentlab.plugins: agentlab.plugins
+            Experiments & Runs: 实验与运行
+            agentlab.analysis: agentlab.analysis
+            agentlab.replay: agentlab.replay
+            Errors: 错误
+            More: 更多
+            Examples: 示例
+            Version compatibility: 版本兼容
+            Changelog: 更新日志
+
+extra:
+  version:
+    provider: mike   # reads ../versions.json written by the deploy workflow / 读取部署流程生成的 ../versions.json
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+      - Configuration & connection: configuration.md
+      - Authentication & scopes: authentication.md
+      - Secure transport: security.md
+  - Guides:
+      - LLM & Embedding: guides/llms-embeddings.md
+      - MCP servers: guides/mcp.md
+      - Judgers: guides/judgers.md
+      - Agents: guides/agents.md
+      - Datasets: guides/datasets.md
+      - Baselines: guides/baselines.md
+      - Topologies: guides/topologies.md
+      - Tasks & replay: guides/tasks.md
+      - Plugins: guides/plugins.md
+      - Experiments & runs: guides/experiments.md
+      - Results & analysis: guides/results.md
+      - Export & import: guides/export-import.md
+  - API reference:
+      - Overview: reference/index.md
+      - Client: reference/client.md
+      - Resources: reference/resources.md
+      - agentlab.plugins: reference/plugins.md
+      - Experiments & Runs: reference/experiments.md
+      - agentlab.analysis: reference/analysis.md
+      - agentlab.replay: reference/replay.md
+      - Errors: errors.md
+  - More:
+      - Examples: examples.md
+      - Version compatibility: compatibility.md
+      - Changelog: changelog.md

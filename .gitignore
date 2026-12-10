@@ -1,0 +1,30 @@
+# Build output / 构建输出
+site/
+**/site/
+
+# Python caches / Python 缓存
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+
+# Virtual environments / 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Editors and OS / 编辑器与操作系统
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets never belong in the docs / 文档仓库中不应出现任何密钥
+.env
+.env.*
+*.pem
+*.key
